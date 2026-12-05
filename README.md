@@ -56,6 +56,17 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 └── video.md              # link to the presentation video
 ```
 
+## Who did what
+
+The work was divided into two halves of about equal size; each member committed their own part from their own GitHub account.
+
+| Member | Responsibilities | Notebook sections / files | Share |
+|---|---|---|---|
+| Gülsüm Betül Cihangir (@betulcihangir) | repository setup, problem definition, data note, data loading and cleaning, exploration, impossible values, effect of deletion on the full data, limitations | README (structure), §1–§4, §5 (domain rules and deletion analysis), §8; report Sections 1–3 and 6 | 50% |
+| Feyza Çap (@Feyzacap) | category encoding, train/test split, the three missing-data strategies, models, evaluation, subgroup analysis and interpretation of the results | §5 (from "Step 2" onwards), §6, §7, §10–§11, README (results); report Sections 4, 5 and 7 | 50% |
+
+More detail is in Section 9 of the notebook and in the Contributions section of the report.
+
 ## External code, libraries and AI tools
 
 | What | Used for | Where |
