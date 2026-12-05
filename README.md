@@ -16,18 +16,28 @@ The UCI Chronic Kidney Disease dataset contains many missing values. This projec
 
 ## How to install and run
 
-1. Open `notebooks/project.ipynb` in Google Colab (**File → Open notebook → GitHub**, paste this repository's URL).
+1. Open the notebook in Google Colab: [**notebooks/project.ipynb in Colab**](https://colab.research.google.com/github/betulcihangir/se309-ckd-missing-data/blob/main/notebooks/project.ipynb)
+   (or **File → Open notebook → GitHub** and paste this repository's URL).
 2. **Runtime → Run all.** The notebook loads the data itself; no other step is needed.
 
 ## Example output
 
-<!-- Added when results are ready: main result table or images/result.png -->
+The same decision tree (`max_depth=3`) trained under each strategy, evaluated on the same 100 test patients (62 with CKD, 38 without):
+
+| Model | Accuracy | Sensitivity (CKD found) | Specificity | Missed CKD | False alarms |
+|---|---|---|---|---|---|
+| ZeroR (baseline) | 0.62 | 1.00 | 0.00 | 0 | 38 |
+| Tree – deletion | 0.81 | 0.69 | 1.00 | 19 | 0 |
+| Tree – median imputation | 0.97 | 0.98 | 0.95 | 1 | 2 |
+| Tree – imputation + indicators | 0.97 | 0.98 | 0.95 | 1 | 2 |
+
+**Main finding:** deleting incomplete rows kept only 113 of 300 training patients (27% CKD instead of 63%), and the resulting model missed 19 of the 62 CKD patients. Median imputation kept everyone and missed only one. A tree that sees *only* which values are missing still classifies 80% of test patients correctly, so the missingness pattern itself carries information about the diagnosis (see notebook §7–§8).
 
 ## Data
 
 | Dataset | Source (link) | Size | Licence / terms of use |
 |---|---|---|---|
-| Chronic Kidney Disease | [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease) | 400 rows × 25 columns | <to be checked on the UCI page> |
+| Chronic Kidney Disease | [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease) | 400 rows × 25 columns | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · DOI [10.24432/C5G020](https://doi.org/10.24432/C5G020) |
 
 > Only public or properly released data is used. No real patient records, and no identifiable health data uploaded to online tools.
 
@@ -50,9 +60,10 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 
 | What | Used for | Where |
 |---|---|---|
+| `ucimlrepo` | downloading the dataset from UCI | notebook §3 |
 | pandas, NumPy, Matplotlib | data handling and plots | notebook |
-| scikit-learn | imputation, models, evaluation | notebook §5–§7 |
-| Claude (Anthropic), AI assistant | <to be filled honestly: e.g. drafting code, explaining methods, debugging> | <cells / files> |
+| scikit-learn | train/test split, imputation, models, evaluation | notebook §5–§7 |
+| Claude (Anthropic), AI assistant – used by Feyza | suggested code and drafted explanatory text for the split, the three missing-data strategies, the models and the evaluation, and explained each step; all cells were run and checked, and the texts reviewed, by Feyza | notebook §5 (from "Step 2"), §6, §7 |
 
 ## Reports and video
 
